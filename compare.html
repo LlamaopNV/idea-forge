@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>idea-forge &middot; v1 vs v2 diff</title>
+<meta name="description" content="The v1 and v2 SKILL.md side by side: what the idea-forge self-improvement tournament actually changed in the skill's own source." />
+<link rel="stylesheet" href="assets/style.css" />
+<style>
+  .cmp-wrap { max-width: 1320px; margin: 0 auto; padding: 30px 20px 80px; }
+  .cmp-head { text-align:center; margin-bottom: 24px; }
+  .cmp-head h1 { letter-spacing:-0.6px; margin-bottom: 8px; }
+  .cmp-head p { color: var(--ink-dim); max-width: 720px; margin: 0 auto; }
+  .toggle { display:flex; gap:8px; justify-content:center; margin: 20px 0 28px; flex-wrap: wrap; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px){ .grid2 { grid-template-columns: 1fr; } .grid2.mobi-hide-v1 .col-v1 { display:none; } .grid2.mobi-hide-v2 .col-v2 { display:none; } }
+  .col { border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .col > h3 { margin:0; padding:13px 18px; font-family:var(--mono); font-size:14px; border-bottom:1px solid var(--line); position:sticky; top:0; backdrop-filter: blur(8px); }
+  .col-v1 > h3 { background: rgba(240,88,106,0.08); color: var(--ink); }
+  .col-v2 > h3 { background: rgba(63,185,80,0.09); color: var(--ink); }
+  .col .md { padding: 20px 22px; max-width:none; }
+  .col .md h1 { font-size: 22px; }
+  .col .md h2 { font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="spark">&#9670;</span> idea&#8209;forge</div>
+    <nav class="navlinks">
+      <a href="index.html">&larr; Overview</a>
+      <a href="transcript.html">Transcript</a>
+      <a href="https://github.com/LlamaopNV/idea-forge">GitHub</a>
+    </nav>
+  </div>
+</div>
+
+<div class="cmp-wrap">
+  <div class="cmp-head">
+    <p class="backlink"><a href="index.html">&larr; Back to the overview</a></p>
+    <h1>v1 &rarr; v2 &mdash; the skill's own source</h1>
+    <p>The left column is what the bake-to-completion agent wrote. The right is what the skill produced after forging itself. Same idea; audited machine.</p>
+    <div class="toggle">
+      <button class="btn" onclick="setView('both')">Side by side</button>
+      <button class="btn" onclick="setView('v1')">v1 only</button>
+      <button class="btn primary" onclick="setView('v2')">v2 only</button>
+    </div>
+  </div>
+
+  <div class="grid2" id="grid">
+    <div class="col col-v1"><h3>&#9210; v1 &middot; SKILL.md (before)</h3><div class="md" id="v1">Loading&hellip;</div></div>
+    <div class="col col-v2"><h3>&#9670; v2 &middot; SKILL.md (after)</h3><div class="md" id="v2">Loading&hellip;</div></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  function load(path, id) {
+    fetch(path).then(function (r) { return r.text(); })
+      .then(function (md) { document.getElementById(id).innerHTML = marked.parse(md); })
+      .catch(function () { document.getElementById(id).innerHTML = '<p><a href="' + path + '">Open raw &rarr;</a></p>'; });
+  }
+  load('data/v1-SKILL.md', 'v1');
+  load('data/v2-SKILL.md', 'v2');
+  function setView(v) {
+    var g = document.getElementById('grid');
+    g.classList.remove('mobi-hide-v1', 'mobi-hide-v2');
+    document.querySelector('.col-v1').style.display = (v === 'v2') ? 'none' : '';
+    document.querySelector('.col-v2').style.display = (v === 'v1') ? 'none' : '';
+  }
+</script>
+</body>
+</html>

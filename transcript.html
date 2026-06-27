@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>idea-forge &middot; full debate transcript</title>
+<meta name="description" content="The complete, unedited transcript of the idea-forge self-improvement tournament: 8 contenders, 7 debates, judge scores, carry-forward edits, and the final gauntlet." />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="spark">&#9670;</span> idea&#8209;forge</div>
+    <nav class="navlinks">
+      <a href="index.html">&larr; Overview</a>
+      <a href="compare.html">Diff v1/v2</a>
+      <a href="https://github.com/LlamaopNV/idea-forge">GitHub</a>
+    </nav>
+  </div>
+</div>
+
+<div class="md">
+  <p class="backlink"><a href="index.html">&larr; Back to the overview</a></p>
+  <div id="content">Loading transcript&hellip;</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  fetch('data/transcript.md')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (md) { document.getElementById('content').innerHTML = marked.parse(md); })
+    .catch(function (e) {
+      document.getElementById('content').innerHTML =
+        '<p>Could not load the transcript inline. <a href="data/transcript.md">Open the raw markdown &rarr;</a></p>';
+    });
+</script>
+</body>
+</html>
